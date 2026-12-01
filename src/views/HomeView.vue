@@ -148,7 +148,11 @@ export default {
     },
 
     addToOrder: function (event) {
-        this.orderedBurgers[event.name] = event.amount;
+        if (event.amount > 0) {
+            this.orderedBurgers[event.name] = event.amount;
+        } else {
+            delete this.orderedBurgers[event.name];
+        }
     },
 
     placeOrder: function (event) {
